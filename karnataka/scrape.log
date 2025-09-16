@@ -1,0 +1,30 @@
+2025-09-16 17:58:32,386 - INFO - Opening https://xgn.karnataka.gov.in/CSHARP/ALLConsentOrder.aspx
+2025-09-16 17:58:34,537 - INFO - === Processing page 1 ===
+2025-09-16 17:58:42,913 - INFO - Wrote 100 rows from page 1 to scraped_data.csv (total_rows=100).
+2025-09-16 17:58:42,914 - INFO - Parsed page 1: rows=100, duration=8.4s
+2025-09-16 17:58:43,004 - INFO - Clicking next page '2'
+2025-09-16 17:58:45,716 - INFO - === Processing page 2 ===
+2025-09-16 17:58:54,228 - INFO - Wrote 100 rows from page 2 to scraped_data.csv (total_rows=200).
+2025-09-16 17:58:54,229 - INFO - Parsed page 2: rows=100, duration=8.5s
+2025-09-16 17:58:54,327 - INFO - Clicking next page '3'
+2025-09-16 17:58:56,480 - INFO - === Processing page 3 ===
+2025-09-16 17:59:05,913 - INFO - Wrote 100 rows from page 3 to scraped_data.csv (total_rows=300).
+2025-09-16 17:59:05,914 - INFO - Parsed page 3: rows=100, duration=9.4s
+2025-09-16 17:59:06,040 - INFO - Clicking next page '4'
+2025-09-16 17:59:08,228 - INFO - === Processing page 4 ===
+2025-09-16 17:59:15,789 - INFO - Wrote 100 rows from page 4 to scraped_data.csv (total_rows=400).
+2025-09-16 17:59:15,790 - INFO - Parsed page 4: rows=100, duration=7.6s
+2025-09-16 17:59:15,900 - INFO - Clicking next page '5'
+2025-09-16 17:59:17,825 - INFO - === Processing page 5 ===
+2025-09-16 17:59:25,898 - INFO - Wrote 100 rows from page 5 to scraped_data.csv (total_rows=500).
+2025-09-16 17:59:25,898 - INFO - Parsed page 5: rows=100, duration=8.1s
+2025-09-16 17:59:26,015 - INFO - Clicking next page '6'
+2025-09-16 17:59:28,235 - INFO - === Processing page 6 ===
+2025-09-16 17:59:30,281 - INFO - Interrupted by user; exiting.
+2025-09-16 17:59:47,250 - INFO - Opening https://xgn.karnataka.gov.in/CSHARP/ALLConsentOrder.aspx
+2025-09-16 17:59:50,496 - INFO - === Processing page 1 ===
+2025-09-16 17:59:59,560 - INFO - Wrote 100 rows from page 1 to scraped_data.csv (total_rows=100).
+2025-09-16 17:59:59,561 - INFO - Parsed page 1: rows=100, duration=9.1s
+2025-09-16 17:59:59,678 - INFO - Clicking next page '2'
+2025-09-16 18:00:02,272 - INFO - === Processing page 2 ===
+2025-09-16 18:00:09,659 - INFO - Interrupted by user; exiting.
