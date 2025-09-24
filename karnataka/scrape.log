@@ -1,30 +1,130 @@
-2025-09-16 17:58:32,386 - INFO - Opening https://xgn.karnataka.gov.in/CSHARP/ALLConsentOrder.aspx
-2025-09-16 17:58:34,537 - INFO - === Processing page 1 ===
-2025-09-16 17:58:42,913 - INFO - Wrote 100 rows from page 1 to scraped_data.csv (total_rows=100).
-2025-09-16 17:58:42,914 - INFO - Parsed page 1: rows=100, duration=8.4s
-2025-09-16 17:58:43,004 - INFO - Clicking next page '2'
-2025-09-16 17:58:45,716 - INFO - === Processing page 2 ===
-2025-09-16 17:58:54,228 - INFO - Wrote 100 rows from page 2 to scraped_data.csv (total_rows=200).
-2025-09-16 17:58:54,229 - INFO - Parsed page 2: rows=100, duration=8.5s
-2025-09-16 17:58:54,327 - INFO - Clicking next page '3'
-2025-09-16 17:58:56,480 - INFO - === Processing page 3 ===
-2025-09-16 17:59:05,913 - INFO - Wrote 100 rows from page 3 to scraped_data.csv (total_rows=300).
-2025-09-16 17:59:05,914 - INFO - Parsed page 3: rows=100, duration=9.4s
-2025-09-16 17:59:06,040 - INFO - Clicking next page '4'
-2025-09-16 17:59:08,228 - INFO - === Processing page 4 ===
-2025-09-16 17:59:15,789 - INFO - Wrote 100 rows from page 4 to scraped_data.csv (total_rows=400).
-2025-09-16 17:59:15,790 - INFO - Parsed page 4: rows=100, duration=7.6s
-2025-09-16 17:59:15,900 - INFO - Clicking next page '5'
-2025-09-16 17:59:17,825 - INFO - === Processing page 5 ===
-2025-09-16 17:59:25,898 - INFO - Wrote 100 rows from page 5 to scraped_data.csv (total_rows=500).
-2025-09-16 17:59:25,898 - INFO - Parsed page 5: rows=100, duration=8.1s
-2025-09-16 17:59:26,015 - INFO - Clicking next page '6'
-2025-09-16 17:59:28,235 - INFO - === Processing page 6 ===
-2025-09-16 17:59:30,281 - INFO - Interrupted by user; exiting.
-2025-09-16 17:59:47,250 - INFO - Opening https://xgn.karnataka.gov.in/CSHARP/ALLConsentOrder.aspx
-2025-09-16 17:59:50,496 - INFO - === Processing page 1 ===
-2025-09-16 17:59:59,560 - INFO - Wrote 100 rows from page 1 to scraped_data.csv (total_rows=100).
-2025-09-16 17:59:59,561 - INFO - Parsed page 1: rows=100, duration=9.1s
-2025-09-16 17:59:59,678 - INFO - Clicking next page '2'
-2025-09-16 18:00:02,272 - INFO - === Processing page 2 ===
-2025-09-16 18:00:09,659 - INFO - Interrupted by user; exiting.
+2025-09-23 01:49:37,334 - INFO - Opening https://xgn.karnataka.gov.in/CSHARP/ALLConsentOrder.aspx
+2025-09-23 01:49:38,793 - INFO - === Processing page 1 ===
+2025-09-23 01:49:48,048 - INFO - Wrote 100 rows from page 1 to scraped_data.csv (total_rows=100).
+2025-09-23 01:49:48,049 - INFO - Parsed page 1: rows=100, duration=9.3s
+2025-09-23 01:49:48,174 - INFO - Found direct next page link '2' in pager — clicking.
+2025-09-23 01:49:49,393 - INFO - === Processing page 2 ===
+2025-09-23 01:49:57,940 - INFO - Wrote 100 rows from page 2 to scraped_data.csv (total_rows=200).
+2025-09-23 01:49:57,941 - INFO - Parsed page 2: rows=100, duration=8.5s
+2025-09-23 01:49:58,060 - INFO - Found direct next page link '3' in pager — clicking.
+2025-09-23 01:49:59,485 - INFO - === Processing page 3 ===
+2025-09-23 01:50:09,180 - INFO - Wrote 100 rows from page 3 to scraped_data.csv (total_rows=300).
+2025-09-23 01:50:09,181 - INFO - Parsed page 3: rows=100, duration=9.7s
+2025-09-23 01:50:09,347 - INFO - Found direct next page link '4' in pager — clicking.
+2025-09-23 01:50:10,950 - INFO - === Processing page 4 ===
+2025-09-23 01:50:20,873 - INFO - Wrote 100 rows from page 4 to scraped_data.csv (total_rows=400).
+2025-09-23 01:50:20,875 - INFO - Parsed page 4: rows=100, duration=9.9s
+2025-09-23 01:50:21,042 - INFO - Found direct next page link '5' in pager — clicking.
+2025-09-23 01:50:22,743 - INFO - === Processing page 5 ===
+2025-09-23 01:50:32,213 - INFO - Wrote 100 rows from page 5 to scraped_data.csv (total_rows=500).
+2025-09-23 01:50:32,214 - INFO - Parsed page 5: rows=100, duration=9.5s
+2025-09-23 01:50:32,332 - INFO - Found direct next page link '6' in pager — clicking.
+2025-09-23 01:50:33,918 - INFO - === Processing page 6 ===
+2025-09-23 01:50:42,765 - INFO - Wrote 100 rows from page 6 to scraped_data.csv (total_rows=600).
+2025-09-23 01:50:42,766 - INFO - Parsed page 6: rows=100, duration=8.8s
+2025-09-23 01:50:42,900 - INFO - Found direct next page link '7' in pager — clicking.
+2025-09-23 01:50:44,541 - INFO - === Processing page 7 ===
+2025-09-23 01:50:53,255 - INFO - Wrote 100 rows from page 7 to scraped_data.csv (total_rows=700).
+2025-09-23 01:50:53,256 - INFO - Parsed page 7: rows=100, duration=8.7s
+2025-09-23 01:50:53,393 - INFO - Found direct next page link '8' in pager — clicking.
+2025-09-23 01:50:55,055 - INFO - === Processing page 8 ===
+2025-09-23 01:51:03,343 - INFO - Wrote 100 rows from page 8 to scraped_data.csv (total_rows=800).
+2025-09-23 01:51:03,344 - INFO - Parsed page 8: rows=100, duration=8.3s
+2025-09-23 01:51:03,476 - INFO - Found direct next page link '9' in pager — clicking.
+2025-09-23 01:51:05,132 - INFO - === Processing page 9 ===
+2025-09-23 01:51:13,598 - INFO - Wrote 100 rows from page 9 to scraped_data.csv (total_rows=900).
+2025-09-23 01:51:13,600 - INFO - Parsed page 9: rows=100, duration=8.5s
+2025-09-23 01:51:13,743 - INFO - Found direct next page link '10' in pager — clicking.
+2025-09-23 01:51:16,274 - INFO - === Processing page 10 ===
+2025-09-23 01:51:24,812 - INFO - Wrote 100 rows from page 10 to scraped_data.csv (total_rows=1000).
+2025-09-23 01:51:24,813 - INFO - Parsed page 10: rows=100, duration=8.5s
+2025-09-23 01:51:24,943 - INFO - Clicking pager ellipsis ('...') at index 10 to reveal more pages.
+2025-09-23 01:51:26,795 - INFO - After expanding, found target page 11; clicking.
+2025-09-23 01:51:41,835 - INFO - === Processing page 11 ===
+2025-09-23 01:51:50,233 - INFO - Wrote 100 rows from page 11 to scraped_data.csv (total_rows=1100).
+2025-09-23 01:51:50,234 - INFO - Parsed page 11: rows=100, duration=8.4s
+2025-09-23 01:51:50,380 - INFO - Found direct next page link '12' in pager — clicking.
+2025-09-23 01:51:52,236 - INFO - === Processing page 12 ===
+2025-09-23 01:52:02,357 - INFO - Wrote 100 rows from page 12 to scraped_data.csv (total_rows=1200).
+2025-09-23 01:52:02,358 - INFO - Parsed page 12: rows=100, duration=10.1s
+2025-09-23 01:52:02,518 - INFO - Found direct next page link '13' in pager — clicking.
+2025-09-23 01:52:04,495 - INFO - === Processing page 13 ===
+2025-09-23 01:52:13,114 - INFO - Wrote 100 rows from page 13 to scraped_data.csv (total_rows=1300).
+2025-09-23 01:52:13,115 - INFO - Parsed page 13: rows=100, duration=8.6s
+2025-09-23 01:52:13,255 - INFO - Found direct next page link '14' in pager — clicking.
+2025-09-23 01:52:14,920 - INFO - === Processing page 14 ===
+2025-09-23 01:52:24,828 - INFO - Wrote 100 rows from page 14 to scraped_data.csv (total_rows=1400).
+2025-09-23 01:52:24,829 - INFO - Parsed page 14: rows=100, duration=9.9s
+2025-09-23 01:52:25,015 - INFO - Found direct next page link '15' in pager — clicking.
+2025-09-23 01:52:26,403 - INFO - === Processing page 15 ===
+2025-09-23 01:52:36,039 - INFO - Wrote 100 rows from page 15 to scraped_data.csv (total_rows=1500).
+2025-09-23 01:52:36,040 - INFO - Parsed page 15: rows=100, duration=9.6s
+2025-09-23 01:52:36,290 - INFO - Found direct next page link '16' in pager — clicking.
+2025-09-23 01:52:38,682 - INFO - === Processing page 16 ===
+2025-09-23 01:52:48,983 - INFO - Wrote 100 rows from page 16 to scraped_data.csv (total_rows=1600).
+2025-09-23 01:52:48,985 - INFO - Parsed page 16: rows=100, duration=10.3s
+2025-09-23 01:52:49,165 - INFO - Found direct next page link '17' in pager — clicking.
+2025-09-23 01:52:50,857 - INFO - === Processing page 17 ===
+2025-09-23 01:53:00,896 - INFO - Wrote 100 rows from page 17 to scraped_data.csv (total_rows=1700).
+2025-09-23 01:53:00,897 - INFO - Parsed page 17: rows=100, duration=10.0s
+2025-09-23 01:53:01,064 - INFO - Found direct next page link '18' in pager — clicking.
+2025-09-23 01:53:02,815 - INFO - === Processing page 18 ===
+2025-09-23 01:53:12,826 - INFO - Wrote 100 rows from page 18 to scraped_data.csv (total_rows=1800).
+2025-09-23 01:53:12,827 - INFO - Parsed page 18: rows=100, duration=10.0s
+2025-09-23 01:53:13,020 - INFO - Found direct next page link '19' in pager — clicking.
+2025-09-23 01:53:14,744 - INFO - === Processing page 19 ===
+2025-09-23 01:53:25,057 - INFO - Wrote 100 rows from page 19 to scraped_data.csv (total_rows=1900).
+2025-09-23 01:53:25,058 - INFO - Parsed page 19: rows=100, duration=10.3s
+2025-09-23 01:53:25,179 - INFO - Found direct next page link '20' in pager — clicking.
+2025-09-23 01:53:26,870 - INFO - === Processing page 20 ===
+2025-09-23 01:53:35,714 - INFO - Wrote 100 rows from page 20 to scraped_data.csv (total_rows=2000).
+2025-09-23 01:53:35,715 - INFO - Parsed page 20: rows=100, duration=8.8s
+2025-09-23 01:53:35,936 - INFO - Clicking pager ellipsis ('...') at index 11 to reveal more pages.
+2025-09-23 01:53:39,411 - INFO - After expanding, found target page 21; clicking.
+2025-09-23 01:53:54,537 - INFO - === Processing page 21 ===
+2025-09-23 01:54:08,296 - INFO - Wrote 100 rows from page 21 to scraped_data.csv (total_rows=2100).
+2025-09-23 01:54:08,297 - INFO - Parsed page 21: rows=100, duration=13.8s
+2025-09-23 01:54:08,483 - INFO - Found direct next page link '22' in pager — clicking.
+2025-09-23 01:54:10,158 - INFO - === Processing page 22 ===
+2025-09-23 01:54:28,073 - INFO - Wrote 100 rows from page 22 to scraped_data.csv (total_rows=2200).
+2025-09-23 01:54:28,075 - INFO - Parsed page 22: rows=100, duration=17.9s
+2025-09-23 01:54:28,500 - INFO - Found direct next page link '23' in pager — clicking.
+2025-09-23 01:54:30,422 - INFO - === Processing page 23 ===
+2025-09-23 01:54:53,494 - INFO - Wrote 100 rows from page 23 to scraped_data.csv (total_rows=2300).
+2025-09-23 01:54:53,497 - INFO - Parsed page 23: rows=100, duration=23.1s
+2025-09-23 01:54:53,793 - INFO - Found direct next page link '24' in pager — clicking.
+2025-09-23 01:54:55,959 - INFO - === Processing page 24 ===
+2025-09-23 01:55:16,153 - INFO - Wrote 100 rows from page 24 to scraped_data.csv (total_rows=2400).
+2025-09-23 01:55:16,155 - INFO - Parsed page 24: rows=100, duration=20.2s
+2025-09-23 01:55:16,347 - INFO - Found direct next page link '25' in pager — clicking.
+2025-09-23 01:55:18,811 - INFO - === Processing page 25 ===
+2025-09-23 01:55:36,485 - INFO - Wrote 100 rows from page 25 to scraped_data.csv (total_rows=2500).
+2025-09-23 01:55:36,486 - INFO - Parsed page 25: rows=100, duration=17.7s
+2025-09-23 01:55:36,770 - INFO - Found direct next page link '26' in pager — clicking.
+2025-09-23 01:55:45,131 - INFO - === Processing page 26 ===
+2025-09-23 01:56:00,838 - INFO - Wrote 100 rows from page 26 to scraped_data.csv (total_rows=2600).
+2025-09-23 01:56:00,840 - INFO - Parsed page 26: rows=100, duration=15.7s
+2025-09-23 01:56:01,286 - INFO - Found direct next page link '27' in pager — clicking.
+2025-09-23 01:56:03,211 - INFO - === Processing page 27 ===
+2025-09-23 01:56:16,638 - INFO - Wrote 100 rows from page 27 to scraped_data.csv (total_rows=2700).
+2025-09-23 01:56:16,639 - INFO - Parsed page 27: rows=100, duration=13.4s
+2025-09-23 01:56:16,824 - INFO - Found direct next page link '28' in pager — clicking.
+2025-09-23 01:56:19,002 - INFO - === Processing page 28 ===
+2025-09-23 01:56:44,055 - INFO - Wrote 100 rows from page 28 to scraped_data.csv (total_rows=2800).
+2025-09-23 01:56:44,058 - INFO - Parsed page 28: rows=100, duration=25.1s
+2025-09-23 01:56:44,503 - INFO - Found direct next page link '29' in pager — clicking.
+2025-09-23 01:56:46,822 - INFO - === Processing page 29 ===
+2025-09-23 01:57:05,213 - INFO - Wrote 100 rows from page 29 to scraped_data.csv (total_rows=2900).
+2025-09-23 01:57:05,214 - INFO - Parsed page 29: rows=100, duration=18.4s
+2025-09-23 01:57:05,478 - INFO - Found direct next page link '30' in pager — clicking.
+2025-09-23 01:57:07,571 - INFO - === Processing page 30 ===
+2025-09-23 01:57:35,614 - INFO - Wrote 100 rows from page 30 to scraped_data.csv (total_rows=3000).
+2025-09-23 01:57:35,686 - INFO - Parsed page 30: rows=100, duration=28.1s
+2025-09-23 01:57:37,594 - INFO - Clicking pager ellipsis ('...') at index 11 to reveal more pages.
+2025-09-23 01:57:40,323 - INFO - After expanding, found target page 31; clicking.
+2025-09-23 01:57:55,400 - INFO - === Processing page 31 ===
+2025-09-23 01:58:11,145 - INFO - Wrote 100 rows from page 31 to scraped_data.csv (total_rows=3100).
+2025-09-23 01:58:11,146 - INFO - Parsed page 31: rows=100, duration=15.7s
+2025-09-23 01:58:11,405 - INFO - Found direct next page link '32' in pager — clicking.
+2025-09-23 01:58:13,194 - INFO - === Processing page 32 ===
+2025-09-23 01:58:30,703 - INFO - Interrupted by user; exiting.

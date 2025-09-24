@@ -1,19 +1,19 @@
 # scrape_data_only.py
 """
 Fast scraper: only extracts text from the table and paginates.
-Behavior:
+Features:
  - headless for speed
  - appends scraped rows to scraped_data.csv after each page (incremental)
- - logs errors to error_log.txt
+ - logs errors to error_log.txt and main scrape.log
  - writes summary.txt with pages scraped / total rows after each page
- - tries to correctly detect the header row (background-color:#1C5E55) to produce proper column names
+ - robust pagination that handles the two '...' entries (back and forward)
 """
 
 import asyncio
 import logging
 import os
 import time
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Optional
 
 import pandas as pd
 from playwright.async_api import async_playwright, TimeoutError as PlaywrightTimeoutError
@@ -51,23 +51,21 @@ logger.addHandler(eh)
 async def extract_table_headers(page) -> List[str]:
     """
     Detect and return header texts for the #dgPro table.
-    It prefers the header <tr> which uses background-color:#1C5E55 (case-insensitive).
-    Fallbacks:
-      - <th> elements if present
-      - first header-like <tr> with td children
+    Preference:
+      1) <tr> with style background-color:#1C5E55
+      2) <th> elements
+      3) heuristic row containing 'Inw.' or 'Industry'
+      4) fallback to generic col_N based on first data row
     """
     try:
         await page.wait_for_selector("#dgPro", timeout=8000)
     except PlaywrightTimeoutError:
         return []
 
-    # Try: header <tr> with style including "1C5E55"
     trs = await page.query_selector_all("#dgPro tr")
     for tr in trs:
         style = (await tr.get_attribute("style") or "").lower()
-        # exact match used on site: background-color:#1C5E55
-        if "background-color:#1c5e55" in style or "background-color:#1c5e55" in style:
-            # gather td texts from this header row
+        if "background-color:#1c5e55" in style or "background-color:#1C5E55".lower() in style:
             tds = await tr.query_selector_all("td, th")
             headers = []
             for td in tds:
@@ -76,7 +74,7 @@ async def extract_table_headers(page) -> List[str]:
             if headers:
                 return headers
 
-    # fallback: use <th> elements anywhere in table
+    # fallback: any <th>
     ths = await page.query_selector_all("#dgPro th")
     if ths:
         headers = []
@@ -86,31 +84,23 @@ async def extract_table_headers(page) -> List[str]:
         if headers:
             return headers
 
-    # fallback: second tr (often header) - find the first tr that contains textual headings (like 'Inw.' or 'Industry Name')
+    # fallback: find a row with common header words
     for tr in trs:
         tds = await tr.query_selector_all("td, th")
         if not tds:
             continue
         texts = [ (await td.inner_text()).strip().lower() for td in tds ]
-        # heuristic: if any common header word present
-        if any(k in " ".join(texts) for k in ("inw.", "industry", "consent", "uploaded")):
-            headers = []
-            for td in tds:
-                txt = (await td.inner_text()).strip()
-                headers.append(txt or "")
+        joined = " ".join(texts)
+        if any(k in joined for k in ("inw.", "industry", "consent", "uploaded", "inward")):
+            headers = [ (await td.inner_text()).strip() or "" for td in tds ]
             return headers
 
-    # final fallback: construct generic col names based on first data row
-    first_data_tr = None
+    # final fallback: generic column names from first data row
     for tr in trs:
         tds = await tr.query_selector_all("td")
         if tds:
-            first_data_tr = tr
-            break
-    if first_data_tr:
-        tds = await first_data_tr.query_selector_all("td")
-        headers = [f"col_{i+1}" for i in range(len(tds))]
-        return headers
+            headers = [f"col_{i+1}" for i in range(len(tds))]
+            return headers
 
     return []
 
@@ -126,23 +116,21 @@ async def get_data_rows_handles(page):
     data_rows = []
     for tr in all_trs:
         style = (await tr.get_attribute("style") or "").lower()
-        # skip header row with that distinctive color or bold text
-        if "background-color:#1c5e55" in style or "background-color:#1c5e55" in style or "font-weight:bold" in style:
+        # skip header row with that distinctive color or bold row
+        if "background-color:#1c5e55" in style or "font-weight:bold" in style:
             continue
-        # skip pager row that contains anchor page links or only one cell with numbers
-        if await tr.query_selector("span") and len(await tr.query_selector_all("td")) <= 1:
-            continue
-        # include rows with td cells and at least one non-empty cell that look like data
+
+        # skip pager row (contains many anchors/spans in a single td)
+        anchors = await tr.query_selector_all("a, span")
         tds = await tr.query_selector_all("td")
+        # if the row has many anchors and few td cells, it's probably pager
+        if anchors and len(tds) <= 1:
+            # pager
+            continue
+
+        # consider as data row if it has td cells
         if tds:
-            # skip rows that are purely pager when they have many a hrefs in a single td but no data
-            # heuristic: treat row as data row when first td contains digits (Inw.)
-            first_text = (await tds[0].inner_text()).strip() if tds else ""
-            if first_text == "":
-                # still include if not obviously header/pager
-                data_rows.append(tr)
-            else:
-                data_rows.append(tr)
+            data_rows.append(tr)
     return data_rows
 
 
@@ -151,62 +139,95 @@ async def row_to_dict(row_handle, headers: List[str]) -> Dict[str, str]:
     tds = await row_handle.query_selector_all("td")
     values = []
     for td in tds:
-        # normalize whitespace and remove NBSP
         txt = (await td.inner_text()).replace("\xa0", " ").strip()
         values.append(" ".join(txt.split()))
     row_dict: Dict[str, str] = {}
     if headers and len(headers) == len(values):
         for h, v in zip(headers, values):
-            key = h if h else ""
+            key = h.strip() if h and h.strip() else ""
             row_dict[key] = v
     else:
-        # map by position using available headers if any, else generic names
         for i, v in enumerate(values, start=1):
-            if headers and i - 1 < len(headers) and headers[i - 1]:
-                key = headers[i - 1]
+            if headers and i - 1 < len(headers) and headers[i - 1].strip():
+                key = headers[i - 1].strip()
             else:
                 key = f"col_{i}"
             row_dict[key] = v
     return row_dict
 
 
-async def find_and_click_next(page, current_page_number: int) -> bool:
+async def find_pager_row(page) -> Optional:
     """
-    Try to click pager link for next page. Return True if navigation happened, False if no next page.
+    Return the pager <tr> ElementHandle (first tr in #dgPro which contains multiple anchors/spans).
     """
     try:
-        await page.wait_for_selector("#dgPro", timeout=5000)
+        await page.wait_for_selector("#dgPro", timeout=8000)
     except PlaywrightTimeoutError:
-        return False
+        return None
 
     trs = await page.query_selector_all("#dgPro tr")
-    pager_tr = None
     for tr in trs:
-        # pager row typically has anchors for page numbers
-        if await tr.query_selector("a") or await tr.query_selector("span"):
-            # but ensure it's the top row of pager (has multiple anchors)
-            anchors = await tr.query_selector_all("a")
-            if anchors and len(anchors) > 0:
-                pager_tr = tr
-                break
+        anchors = await tr.query_selector_all("a, span")
+        # pager row usually contains multiple anchors/spans in a single td (the top row)
+        if anchors and len(anchors) > 1:
+            return tr
+    return None
 
-    if not pager_tr:
-        return False
 
-    anchors = await pager_tr.query_selector_all("a")
-    target_text = str(current_page_number + 1)
-    for a in anchors:
-        try:
-            txt = (await a.inner_text()).strip()
+async def parse_pager_items(pager_tr):
+    """
+    Return a list of (node, text) for anchors and spans in pager_tr in DOM order.
+    """
+    nodes = []
+    # select anchors and spans
+    items = await pager_tr.query_selector_all("a, span")
+    for it in items:
+        txt = (await it.inner_text()).strip()
+        nodes.append((it, txt))
+    return nodes
+
+
+async def go_to_next_page(page, current_page_number: int) -> bool:
+    """
+    Navigate to the next page in the pager.
+    Handles two '...' items (back and forward).
+    Returns True if navigation happened, False if no next page.
+    """
+    try:
+        pager_tr = await find_pager_row(page)
+        if not pager_tr:
+            logger.info("Pager row not found.")
+            return False
+
+        items = await parse_pager_items(pager_tr)
+        if not items:
+            return False
+
+        # Find current page index from span (preferred) or from current_page_number
+        current_index = None
+        for idx, (node, txt) in enumerate(items):
+            # we treat spans and anchors the same here; span usually indicates current
+            try:
+                if txt.isdigit() and int(txt) == current_page_number:
+                    current_index = idx
+                    break
+            except Exception:
+                continue
+
+        # target next page text
+        target_text = str(current_page_number + 1)
+
+        # Try to find direct link for next page
+        for idx, (node, txt) in enumerate(items):
             if txt == target_text:
-                logger.info(f"Clicking next page '{txt}'")
+                logger.info(f"Found direct next page link '{target_text}' in pager — clicking.")
                 try:
                     async with page.expect_navigation(timeout=15000):
-                        await a.click()
+                        await node.click()
                 except PlaywrightTimeoutError:
-                    # try click without expecting nav
+                    # some ASP.NET postbacks don't trigger navigation event detection; click anyway
                     try:
-                        await a.click()
+                        await node.click()
                     except Exception:
                         pass
                 # wait for table reload
@@ -215,32 +236,76 @@ async def find_and_click_next(page, current_page_number: int) -> bool:
                 except PlaywrightTimeoutError:
                     pass
                 return True
-        except Exception:
-            continue
 
-    # try '...' to expand
-    for a in anchors:
+        # If direct next page not present, we likely need to click the '...' anchor that is after the current page
+        ellipsis_indices = [i for i, (_n, t) in enumerate(items) if t == "..."]
+        if not ellipsis_indices:
+            # no '...' to expand, so there's truly no next page visible
+            logger.info("No direct next page and no '...' found. End of pagination.")
+            return False
+
+        # compute index of a suitable '...' to click:
+        # prefer the '...' whose index is greater than the current_index (i.e., the forward ellipsis).
+        chosen_idx = None
+        if current_index is not None:
+            # pick ellipsis with index > current_index, if any
+            forward = [ei for ei in ellipsis_indices if ei > current_index]
+            if forward:
+                chosen_idx = forward[0]
+            else:
+                # all ellipses are before current_index: pick the last ellipsis (best effort)
+                chosen_idx = ellipsis_indices[-1]
+        else:
+            # If we don't know current_index, choose the last ellipsis (typically forward)
+            chosen_idx = ellipsis_indices[-1]
+
+        node_to_click, node_text = items[chosen_idx]
+        logger.info(f"Clicking pager ellipsis ('...') at index {chosen_idx} to reveal more pages.")
         try:
-            txt = (await a.inner_text()).strip()
-            if txt == "...":
-                logger.info("Clicking pager '...' to reveal more pages")
+            async with page.expect_navigation(timeout=15000):
+                await node_to_click.click()
+        except PlaywrightTimeoutError:
+            try:
+                await node_to_click.click()
+            except Exception:
+                pass
+
+        # wait for table reload
+        try:
+            await page.wait_for_selector("#dgPro", timeout=10000)
+        except PlaywrightTimeoutError:
+            pass
+
+        # after expanding, attempt to find direct next page again (one more attempt)
+        # do not recursively loop too deep; do a single re-check
+        pager_tr2 = await find_pager_row(page)
+        if not pager_tr2:
+            return False
+        items2 = await parse_pager_items(pager_tr2)
+        for (node, txt) in items2:
+            if txt == target_text:
+                logger.info(f"After expanding, found target page {target_text}; clicking.")
                 try:
-                    async with page.expect_navigation(timeout=10000):
-                        await a.click()
+                    async with page.expect_navigation(timeout=15000):
+                        await node.click()
                 except PlaywrightTimeoutError:
                     try:
-                        await a.click()
+                        await node.click()
                     except Exception:
                         pass
                 try:
-                    await page.wait_for_selector("#dgPro", timeout=8000)
+                    await page.wait_for_selector("#dgPro", timeout=10000)
                 except PlaywrightTimeoutError:
                     pass
                 return True
-        except Exception:
-            continue
 
-    return False
+        # if still not found, return False (no more pages reachable)
+        logger.info("After expanding '...', next page link still not found.")
+        return False
+
+    except Exception as e:
+        logger.error(f"Error in go_to_next_page: {e}", exc_info=True)
+        return False
 
 
 def save_summary(pages_scraped: int, total_rows: int):
@@ -267,7 +332,8 @@ async def run_scrape():
     csv_header_written = os.path.exists(OUTPUT_CSV) and os.path.getsize(OUTPUT_CSV) > 0
 
     async with async_playwright() as pw:
-        browser = await pw.chromium.launch(headless=False)  # headless for speed
+        # headless True for speed
+        browser = await pw.chromium.launch(headless=False)
         context = await browser.new_context()
         page = await context.new_page()
         logger.info(f"Opening {BASE_URL}")
@@ -281,20 +347,16 @@ async def run_scrape():
         while True:
             logger.info(f"=== Processing page {page_number} ===")
             page_start = time.time()
-            page_rows_count = 0
             try:
                 headers = await extract_table_headers(page)
                 if not headers:
                     logger.debug("No explicit headers found; will use generic col names.")
                 data_rows = await get_data_rows_handles(page)
 
-                if not data_rows:
-                    logger.info(f"No data rows found on page {page_number}.")
                 page_page_results: List[Dict[str, Any]] = []
                 for row_handle in data_rows:
                     try:
                         row_dict = await row_to_dict(row_handle, headers)
-                        # add page info for traceability
                         row_dict["__page"] = page_number
                         page_page_results.append(row_dict)
                     except Exception as e_row:
@@ -303,27 +365,23 @@ async def run_scrape():
                 # Append page results to CSV immediately (incremental)
                 if page_page_results:
                     df_page = pd.DataFrame(page_page_results)
-                    # Ensure consistent column order: use headers (if available) + extras + __page
+
+                    # Build normalized header order
                     if headers:
-                        # normalize headers: drop empty header names and replace with col_N
                         normalized = []
                         for i, h in enumerate(headers, start=1):
                             name = h.strip() if h and h.strip() else f"col_{i}"
                             normalized.append(name)
-                        # add any columns found in df_page that are not in normalized
                         extra_cols = [c for c in df_page.columns if c not in normalized and c != "__page"]
                         cols_order = normalized + extra_cols + ["__page"]
-                        # reindex to that order (add missing columns with empty values)
                         for c in cols_order:
                             if c not in df_page.columns:
                                 df_page[c] = ""
                         df_page = df_page[cols_order]
                     else:
-                        # ensure __page last
                         cols = [c for c in df_page.columns if c != "__page"] + ["__page"]
                         df_page = df_page[cols]
 
-                    # write/append to CSV
                     try:
                         write_header = not csv_header_written
                         df_page.to_csv(OUTPUT_CSV, mode="a", index=False, header=write_header, encoding="utf-8")
@@ -336,7 +394,6 @@ async def run_scrape():
                     except Exception as e_save:
                         logger.error(f"Failed to append CSV for page {page_number}: {e_save}", exc_info=True)
                 else:
-                    # even if page had zero rows, still write summary
                     logger.info(f"Page {page_number} had no rows; skipping CSV write.")
 
                 # update summary file
@@ -349,12 +406,11 @@ async def run_scrape():
                 logger.info(f"Parsed page {page_number}: rows={len(page_page_results)}, duration={duration:.1f}s")
 
             except Exception as e:
-                # fatal error on this page — log to error file and continue
                 logger.error(f"Exception while parsing page {page_number}: {e}", exc_info=True)
 
             # attempt to go to next page
             try:
-                navigated = await find_and_click_next(page, page_number)
+                navigated = await go_to_next_page(page, page_number)
                 if not navigated:
                     logger.info("No further pages found - finishing.")
                     break
